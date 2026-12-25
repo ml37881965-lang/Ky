@@ -69,6 +69,15 @@ jobs:
             exit 1
           fi
 
+          # Verify bundled gaming logo & launcher mipmap icons exist before compiling
+          echo "=== Verifying App Logo & Launcher Icons ==="
+          if [ ! -f "./app/src/main/res/drawable/dls_gaming_logo.png" ] || [ ! -f "./app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" ]; then
+            echo "Error: নতুন লোগো ফাইল (dls_gaming_logo.png / mipmap-xxxhdpi/ic_launcher.png) পাওয়া যায়নি!"
+            echo "দয়া করে সর্বশেষ DLS-Autopilot-Android.zip আনজিপ করে সব ফাইল GitHub-এ পুশ করুন।"
+            exit 1
+          fi
+          ls -lh app/src/main/res/drawable/dls_gaming_logo.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+
           # Ensure local.properties points to the runner Android SDK
           echo "sdk.dir=$ANDROID_HOME" > local.properties
 
