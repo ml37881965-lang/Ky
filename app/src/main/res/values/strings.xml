@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DLS Autopilot</string>
+    <string name="accessibility_service_description">Dream League Soccer ক্যারিয়ার মোডে স্বয়ংক্রিয় বেজিয়ার জয়স্টিক, সেট-পিস ও A/B/C বাটন নিয়ন্ত্রণের জন্য প্রয়োজনীয়।</string>
+</resources>

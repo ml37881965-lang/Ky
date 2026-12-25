@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0F14"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text="@string/app_name"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="Dream League Soccer স্বয়ংক্রিয় ক্যারিয়ার মোড অ্যাসিস্ট্যান্ট"
+        android:textColor="#94A3B8"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:background="#111827"
+        android:padding="16dp"
+        android:text="অপেক্ষমান — প্রথমে Accessibility ও Screen Capture অনুমতি দিন"
+        android:textColor="#06D6F2"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/btnUnifiedSetup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="#10B981"
+        android:text="এক ক্লিকে শুরু করুন (Overlay → Accessibility → Capture)"
+        android:textColor="#020617" />
+
+    <Button
+        android:id="@+id/btnOverlayPermission"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#0F766E"
+        android:text="১. Floating Compose HUD (Overlay) অনুমতি"
+        android:textColor="#F0FDFA" />
+
+    <Button
+        android:id="@+id/btnEnableAccessibility"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#1E293B"
+        android:text="২. Accessibility Service চালু করুন"
+        android:textColor="#F8FAFC" />
+
+    <Button
+        android:id="@+id/btnStartBot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#0284C7"
+        android:text="৩. Screen Capture ও বট শুরু করুন"
+        android:textColor="#F8FAFC" />
+
+    <Button
+        android:id="@+id/btnStopBot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#DC2626"
+        android:text="বট ও HUD সম্পূর্ণ বন্ধ করুন"
+        android:textColor="#FFFFFF" />
+
+</LinearLayout>
