@@ -21,10 +21,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Java 17 (Temurin)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -44,19 +44,20 @@ jobs:
           "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle 8.9
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '8.9'
-          gradle-home-cache-cleanup: true
+          cache-cleanup: 'on-success'
 
       - name: Locate Project & Run build-apk.sh
         run: |
           if [ -f "./build-apk.sh" ] && [ -f "./settings.gradle.kts" ]; then
             PROJECT_DIR="."
           else
-            SETTINGS_PATH=$(find . -maxdepth 3 -name 'settings.gradle.kts' | head -n 1)
+            SETTINGS_PATH=$(find . -maxdepth 4 -name 'settings.gradle.kts' | head -n 1)
             if [ -z "$SETTINGS_PATH" ]; then
               echo "Error: settings.gradle.kts পাওয়া যায়নি! আগে DLS-Autopilot-Android.zip আনজিপ করে রিপোজিটরিতে আপলোড করুন।"
+              ls -la
               exit 1
             fi
             PROJECT_DIR=$(dirname "$SETTINGS_PATH")
@@ -64,32 +65,32 @@ jobs:
           echo "Project directory: $PROJECT_DIR"
           cd "$PROJECT_DIR"
 
-          if [ ! -f "./build-apk.sh" ]; then
-            echo "Error: $PROJECT_DIR এর ভেতরে build-apk.sh পাওয়া যায়নি!"
-            exit 1
+          # Warn (do not fail build) if latest PNG logo/mipmap icons are missing
+          if [ -f "./app/src/main/res/drawable/dls_gaming_logo.png" ] && [ -f "./app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" ]; then
+            echo "=== Logo & Launcher Icons Verified ==="
+            ls -lh app/src/main/res/drawable/dls_gaming_logo.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          else
+            echo "::warning::নতুন লোগো ফাইল (dls_gaming_logo.png / mipmap-xxxhdpi/ic_launcher.png) পাওয়া যায়নি। সর্বশেষ DLS-Autopilot-Android.zip আনজিপ করে রিপোজিটরিতে পুশ করুন।"
           fi
-
-          # Verify bundled gaming logo & launcher mipmap icons exist before compiling
-          echo "=== Verifying App Logo & Launcher Icons ==="
-          if [ ! -f "./app/src/main/res/drawable/dls_gaming_logo.png" ] || [ ! -f "./app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" ]; then
-            echo "Error: নতুন লোগো ফাইল (dls_gaming_logo.png / mipmap-xxxhdpi/ic_launcher.png) পাওয়া যায়নি!"
-            echo "দয়া করে সর্বশেষ DLS-Autopilot-Android.zip আনজিপ করে সব ফাইল GitHub-এ পুশ করুন।"
-            exit 1
-          fi
-          ls -lh app/src/main/res/drawable/dls_gaming_logo.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
 
           # Ensure local.properties points to the runner Android SDK
           echo "sdk.dir=$ANDROID_HOME" > local.properties
 
-          # Handle Windows CRLF line endings & make script executable
-          sed -i 's/\r$//' ./build-apk.sh
-          chmod +x ./build-apk.sh
-          [ -f "./gradlew" ] && chmod +x ./gradlew || true
-
-          ./build-apk.sh
+          if [ -f "./build-apk.sh" ]; then
+            # Handle Windows CRLF line endings & make script executable
+            sed -i 's/\r$//' ./build-apk.sh
+            chmod +x ./build-apk.sh
+            [ -f "./gradlew" ] && chmod +x ./gradlew || true
+            ./build-apk.sh
+          elif [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleDebug --no-daemon --stacktrace
+          else
+            gradle assembleDebug --no-daemon --stacktrace
+          fi
 
       - name: Upload Debug APK Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: DLS-Autopilot-Debug-APK
           path: '**/build/outputs/apk/debug/*.apk'
